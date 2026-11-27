@@ -1,0 +1,11 @@
+{
+  "version": "calibration.v1",
+  "_note": "Stated win probabilities per forecast category are YOUR team's assumptions, not truths. Replace them. They are only used to score calibration.",
+  "stated_probability": {"Commit": 0.80, "Best Case": 0.45, "Pipeline": 0.15},
+  "min_observed_per_group": 10,
+  "wilson_z": 1.96,
+  "gap_flag": 0.10,
+  "required_outcome_columns": ["deal_id", "outcome", "outcome_date", "arm", "p_reviewed", "assignment_method", "selection_logged_at"],
+  "observed_outcomes": ["won", "lost"],
+  "unobserved_outcomes": ["open", "unworked"]
+}

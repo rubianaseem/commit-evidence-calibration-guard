@@ -359,7 +359,21 @@ def folder_hash(d: Path) -> str:
     return h.hexdigest()
 
 
+def build_samples():
+    """Demo history for the calibration report (40 deals, snapshot 2026-09-30). Written to the repo root; not used for any metric."""
+    tmp = Path(__file__).parent / "gold_v2" / "_sample_tmp"
+    build_split("sample", "A", 2026112799, 42, 3000, tmp)
+    import shutil
+    for src, dst in (("deals.csv", "sample_history_deals.csv"), ("notes.csv", "sample_history_notes.csv"), ("outcomes.csv", "sample_outcomes.csv")):
+        shutil.copy(tmp / src, Path(__file__).parent.parent / dst)
+    shutil.rmtree(tmp)  # removes only the temp folder this function just created
+
+
 def main():
+    import sys
+    if "--samples" in sys.argv:
+        build_samples()
+        return
     build_split("heldout", "B", 2026112701, 80, 2200, ROOT / "heldout")
     (Path(__file__).parent / "gold_v2.sha256").write_text(f"heldout {folder_hash(ROOT / 'heldout')}\n")
     build_split("dev", "A", 2026112702, 144, 2000, ROOT / "dev")

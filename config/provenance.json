@@ -1,0 +1,9 @@
+{
+  "version": "provenance.v1",
+  "_note": "Who may speak as the buyer. internal_domains are your own company's mail domains. Replace for a real tenant.",
+  "internal_domains": ["example-seller.test"],
+  "forward_header_patterns": ["^\\s*fwd?:", "-{3,}\\s*forwarded message", "begin forwarded message", "^\\s*on .{5,60} wrote:\\s*$"],
+  "buyer_email_channels": ["email_direct"],
+  "attested_channels": ["call"],
+  "lookalike_ratio": 0.8
+}

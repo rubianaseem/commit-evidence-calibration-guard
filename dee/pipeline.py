@@ -18,6 +18,11 @@ from .untrusted import screen
 from .util import canonical_json, iso, pii_hash, read_json, sha256_file, sha256_text, write_json
 
 
+# PATCH (slice 2): slice 1 de-duplicated identical spans across speakers, so a rep echoing a buyer line first could hide the buyer-stated copy.
+# False reproduces slice 1 exactly; dec/engine.py sets True for the slice-2 system.
+DEDUP_INCLUDES_STRENGTH = False
+
+
 def load_policy(path="config/policy.json") -> dict:
     return read_json(path)
 
@@ -52,7 +57,7 @@ def evaluate(deals: dict, docs: list[dict], policy: dict, as_of: date, *, client
                 rejected.append({"doc_id": d["doc_id"], "deal_id": d["deal_id"], "field": c.get("field"), "reason": why,
                                  "extractor": c.get("extractor"), "span_sha256": sha256_text(str(c.get("span", "")))})
                 continue
-            k = (ev["field"], ev["span"], ev["polarity"])
+            k = (ev["field"], ev["span"], ev["polarity"]) + ((ev["strength"],) if DEDUP_INCLUDES_STRENGTH else ())  # PATCH (slice 2): see dec/engine.py
             if k not in seen:
                 seen.add(k)
                 evidence.append(ev)

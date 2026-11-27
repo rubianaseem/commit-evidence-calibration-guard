@@ -18,10 +18,20 @@ from .ingest import segments
 TYPED = {"economic_buyer", "decision_process", "paper_process", "metrics", "competition", "champion"}
 
 
-def _locate(doc: dict, span: str):
-    for role, speaker, title, sent in segments(doc):
-        if span in sent or sent in span:
-            return role, speaker, title
+# PATCH (slice 2): when two speakers say the same sentence, slice 1 attributed it to whichever came first (often the rep echoing the buyer).
+# True = prefer the segment whose speaker matches the candidate's speaker. The segment still has to exist in the document, so strength is
+# still taken from the document, never from the candidate. False reproduces slice 1 exactly.
+PREFER_CANDIDATE_SPEAKER = False
+
+
+def _locate(doc: dict, span: str, speaker_hint: str = ""):
+    hits = [(role, speaker, title) for role, speaker, title, sent in segments(doc) if span in sent or sent in span]
+    if hits:
+        if PREFER_CANDIDATE_SPEAKER and speaker_hint:
+            for h in hits:
+                if h[1] == speaker_hint:
+                    return h
+        return hits[0]
     # span may sit inside the raw text but straddle sentences: still located by raw substring, use doc author role
     return ("buyer" if doc.get("author_role") == "buyer" and doc.get("doc_type") != "rep_note" else "rep"), doc.get("author_name", ""), ""
 
@@ -50,7 +60,7 @@ def validate_candidate(c: dict, docs_by_id: dict, quarantined: set, policy: dict
         return None, "span_not_verbatim_in_source"
     if len(span) > 600:
         return None, "span_too_long"
-    role, speaker, title = _locate(doc, span)
+    role, speaker, title = _locate(doc, span, c.get("speaker", ""))
     dv = derive_value(field, span, speaker, title, as_of, policy["competitors"])
     if dv is None:
         return None, "span_does_not_support_field"

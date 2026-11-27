@@ -1,0 +1,9 @@
+deal_id,deal_name,account_name,owner,amount,currency,stage,forecast_category,close_date,metrics,economic_buyer,decision_criteria,decision_process,paper_process,identify_pain,champion,competition,account_domain,domain_aliases
+D-9001,Fernbank Systems platform,Fernbank Systems,Priya Nair,64000,GBP,Negotiation,Commit,2026-12-18,,Hana Reid (COO),,,Legal in review,,Hana Reid,,fernbank.example,fernbank-group.example
+D-9002,Marlowe Freight rollout,Marlowe Freight,S Ortiz,118000,GBP,Verbal Commit,Commit,2026-12-20,,,,Board in Dec,Contract with legal,Slow turnaround,,,marlowefreight.example,
+D-9003,Oakhurst Dairy renewal+upsell,Oakhurst Dairy,Amira K,41000,GBP,Negotiation,Commit,2026-12-15,,,,Committee soon,,Backlog growing,,,oakhurst.example,
+D-9004,Bluepeak Logistics,Bluepeak Logistics,J Walker,87000,GBP,Proposal,Commit,2026-12-22,,Raj Mensah (CFO),,,Procurement done,,,,bluepeak.example,
+D-9005,Kestrel Foods pilot,Kestrel Foods,Tom Becker,22000,GBP,Proposal,Best Case,2026-12-30,,,,,,Manual re-keying,Ines Quinn,,kestrelfoods.example,
+D-9006,Alderley Health,Alderley Health,Priya Nair,150000,GBP,Negotiation,Commit,2026-12-12,,Dana Cole (CEO),,Dec 9,Legal reviewing,,,,alderley.example,
+D-9007,Coppergate Mills,Coppergate Mills,S Ortiz,36000,GBP,Proposal,Commit,2026-12-17,,,,,Procurement started,,,,coppergate.example,
+D-9008,Tessellate Cloud,Tessellate Cloud,Amira K,58000,GBP,Negotiation,Best Case,2026-12-19,,,,,,Deliveries weeks late,Omar Haddad,,tessellate.example,
