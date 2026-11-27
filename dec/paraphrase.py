@@ -11,9 +11,10 @@ import contextlib
 import re
 
 import dee.extract as _x
-from dee.extract import _NAME, parse_dates, paper_status
+from dee.extract import _NAME as _NAME_RAW, parse_dates, paper_status
 
 I = re.I
+_NAME = "(?-i:" + _NAME_RAW + ")"  # names are case-sensitive even though the surrounding patterns are not ('our VP' must not parse as a name)
 # ---- economic buyer ---------------------------------------------------------------------------------------------------
 _OWN = r"(?:decision|call|budget|signature|sign[- ]?off|approval|say[- ]?so|money|spend)"
 _EB_FIRST2 = re.compile(

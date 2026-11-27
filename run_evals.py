@@ -23,6 +23,9 @@ def main() -> int:
     print("== calibration (dev + held-out pooled, holdout arm, IPW)")
     for k, v in res["calibration"]["estimator_vs_truth"].items():
         print(f"{k:<28} true {v['true_rate']:.3f} naive {v['naive']:.3f} ipw {v['ipw']:.3f} err naive {v['abs_err_naive']:.3f} ipw {v['abs_err_ipw']:.3f} observed {v['observed']} unobserved {v['unobserved']}")
+    print("== selection check on expected values (no outcome noise): holdout arm mean true p, plain vs IPW, vs population")
+    for k, v in res["calibration"]["selection_check_expected_values"].items():
+        print(f"{k:<10} population {v['population_mean_p']:.3f} plain {v['holdout_plain_mean_p']:.3f} ipw {v['holdout_ipw_mean_p']:.3f} bias plain {v['abs_bias_plain']:.3f} ipw {v['abs_bias_ipw']:.3f}")
     for name, s in res["calibration"]["report"]["systems"].items():
         print(f"Brier (IPW, lower better) {name}: {s['brier_ipw']}")
     h, kw = res["heldout"]["systems"]["full"], res["heldout"]["systems"]["keyword"]

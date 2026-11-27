@@ -138,8 +138,21 @@ def calibration_eval(splits: list[dict], cfg: dict) -> dict:
             err[f"{sysname}:{cat}"] = {"true_rate": round(t, 4), "naive": g["win_rate_naive"], "ipw": g["win_rate_ipw"], "abs_err_naive": round(abs(g["win_rate_naive"] - t), 4),
                                        "abs_err_ipw": round(abs(g["win_rate_ipw"] - t), 4), "observed": g["observed"], "unobserved": g["unobserved"], "bounds": g["bounds_unobserved_lost_to_won"],
                                        "truth_inside_bounds": g["bounds_unobserved_lost_to_won"][0] - 0.05 <= t <= g["bounds_unobserved_lost_to_won"][1] + 0.05}
-    unobserved_as_lost = sum(1 for o in outcomes.values() if o["outcome"] in ("open", "unworked") and False)
-    return {"report": rep, "estimator_vs_truth": err, "outcome_counts": {k: sum(1 for o in outcomes.values() if o["outcome"] == k) for k in ("won", "lost", "open", "unworked")}}
+    # Deterministic selection check (no outcome noise): average true win probability over the holdout arm, plain vs re-weighted, against the population.
+    cmap = {d: a["allowed_category"] for d, a in assess["full"].items()}
+    sel = {}
+    for cat in ("Commit", "Best Case", "Pipeline"):
+        ids = [d for d, c in cmap.items() if c == cat]
+        hold = [d for d in ids if outcomes[d]["arm"] == "holdout"]
+        if not ids or not hold:
+            continue
+        pop = sum(p0(d) for d in ids) / len(ids)
+        plain = sum(p0(d) for d in hold) / len(hold)
+        w = {d: 1.0 / (1.0 - outcomes[d]["p_reviewed_f"]) for d in hold}
+        ipw = sum(w[d] * p0(d) for d in hold) / sum(w.values())
+        sel[cat] = {"population_mean_p": round(pop, 4), "holdout_plain_mean_p": round(plain, 4), "holdout_ipw_mean_p": round(ipw, 4),
+                    "abs_bias_plain": round(abs(plain - pop), 4), "abs_bias_ipw": round(abs(ipw - pop), 4)}
+    return {"report": rep, "estimator_vs_truth": err, "selection_check_expected_values": sel, "outcome_counts": {k: sum(1 for o in outcomes.values() if o["outcome"] == k) for k in ("won", "lost", "open", "unworked")}}
 
 
 def run_all() -> dict:

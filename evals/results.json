@@ -1,0 +1,560 @@
+{
+ "calibration": {
+  "estimator_vs_truth": {
+   "evidence_supported:Best Case": {
+    "abs_err_ipw": 0.1074,
+    "abs_err_naive": 0.0908,
+    "bounds": [
+     0.5352,
+     0.6901
+    ],
+    "ipw": 0.6499,
+    "naive": 0.6333,
+    "observed": 60,
+    "true_rate": 0.5425,
+    "truth_inside_bounds": true,
+    "unobserved": 11
+   },
+   "evidence_supported:Commit": {
+    "abs_err_ipw": 0.0098,
+    "abs_err_naive": 0.0096,
+    "bounds": [
+     0.7857,
+     0.8929
+    ],
+    "ipw": 0.8802,
+    "naive": 0.88,
+    "observed": 25,
+    "true_rate": 0.8704,
+    "truth_inside_bounds": true,
+    "unobserved": 3
+   },
+   "evidence_supported:Pipeline": {
+    "abs_err_ipw": 0.0648,
+    "abs_err_naive": 0.0497,
+    "bounds": [
+     0.2,
+     0.4
+    ],
+    "ipw": 0.2651,
+    "naive": 0.25,
+    "observed": 36,
+    "true_rate": 0.2003,
+    "truth_inside_bounds": true,
+    "unobserved": 9
+   },
+   "rep_called:Best Case": {
+    "abs_err_ipw": 0.086,
+    "abs_err_naive": 0.0324,
+    "bounds": [
+     0.4242,
+     0.5152
+    ],
+    "ipw": 0.5203,
+    "naive": 0.4667,
+    "observed": 30,
+    "true_rate": 0.4343,
+    "truth_inside_bounds": true,
+    "unobserved": 3
+   },
+   "rep_called:Commit": {
+    "abs_err_ipw": 0.102,
+    "abs_err_naive": 0.0961,
+    "bounds": [
+     0.4955,
+     0.6757
+    ],
+    "ipw": 0.6103,
+    "naive": 0.6044,
+    "observed": 91,
+    "true_rate": 0.5083,
+    "truth_inside_bounds": true,
+    "unobserved": 20
+   }
+  },
+  "outcome_counts": {
+   "lost": 81,
+   "open": 22,
+   "unworked": 16,
+   "won": 105
+  },
+  "report": {
+   "deals_scored": 224,
+   "no_outcome_row": [],
+   "systems": {
+    "evidence_supported": {
+     "brier_ipw": 0.2157,
+     "groups": {
+      "Best Case": {
+       "bounds_unobserved_lost_to_won": [
+        0.5352,
+        0.6901
+       ],
+       "deals": 114,
+       "gap_ipw": 0.1999,
+       "holdout": 71,
+       "no_outcome_row": 0,
+       "observed": 60,
+       "review_arm_excluded": 43,
+       "stated_probability": 0.45,
+       "unobserved": 11,
+       "unobserved_share": 0.155,
+       "verdict": "understated_gap_over_flag",
+       "wilson_95": [
+        0.5068,
+        0.7438
+       ],
+       "win_rate_ipw": 0.6499,
+       "win_rate_naive": 0.6333,
+       "won": 38
+      },
+      "Commit": {
+       "bounds_unobserved_lost_to_won": [
+        0.7857,
+        0.8929
+       ],
+       "deals": 40,
+       "gap_ipw": 0.0802,
+       "holdout": 28,
+       "no_outcome_row": 0,
+       "observed": 25,
+       "review_arm_excluded": 12,
+       "stated_probability": 0.8,
+       "unobserved": 3,
+       "unobserved_share": 0.107,
+       "verdict": "consistent_with_stated",
+       "wilson_95": [
+        0.7004,
+        0.9583
+       ],
+       "win_rate_ipw": 0.8802,
+       "win_rate_naive": 0.88,
+       "won": 22
+      },
+      "Pipeline": {
+       "bounds_unobserved_lost_to_won": [
+        0.2,
+        0.4
+       ],
+       "deals": 70,
+       "gap_ipw": 0.1151,
+       "holdout": 45,
+       "no_outcome_row": 0,
+       "observed": 36,
+       "review_arm_excluded": 25,
+       "stated_probability": 0.15,
+       "unobserved": 9,
+       "unobserved_share": 0.2,
+       "verdict": "consistent_with_stated_gap_over_flag",
+       "wilson_95": [
+        0.1375,
+        0.4107
+       ],
+       "win_rate_ipw": 0.2651,
+       "win_rate_naive": 0.25,
+       "won": 9
+      }
+     }
+    },
+    "keyword_baseline": {
+     "brier_ipw": 0.2855,
+     "groups": {
+      "Best Case": {
+       "bounds_unobserved_lost_to_won": [
+        0.3684,
+        0.5789
+       ],
+       "deals": 33,
+       "gap_ipw": 0.0285,
+       "holdout": 19,
+       "no_outcome_row": 0,
+       "observed": 15,
+       "review_arm_excluded": 14,
+       "stated_probability": 0.45,
+       "unobserved": 4,
+       "unobserved_share": 0.211,
+       "verdict": "consistent_with_stated",
+       "wilson_95": [
+        0.2481,
+        0.6988
+       ],
+       "win_rate_ipw": 0.4785,
+       "win_rate_naive": 0.4667,
+       "won": 7
+      },
+      "Commit": {
+       "bounds_unobserved_lost_to_won": [
+        0.5714,
+        0.746
+       ],
+       "deals": 95,
+       "gap_ipw": -0.0934,
+       "holdout": 63,
+       "no_outcome_row": 0,
+       "observed": 52,
+       "review_arm_excluded": 32,
+       "stated_probability": 0.8,
+       "unobserved": 11,
+       "unobserved_share": 0.175,
+       "verdict": "consistent_with_stated",
+       "wilson_95": [
+        0.5573,
+        0.8009
+       ],
+       "win_rate_ipw": 0.7066,
+       "win_rate_naive": 0.6923,
+       "won": 36
+      },
+      "Pipeline": {
+       "bounds_unobserved_lost_to_won": [
+        0.4194,
+        0.5484
+       ],
+       "deals": 96,
+       "gap_ipw": 0.3436,
+       "holdout": 62,
+       "no_outcome_row": 0,
+       "observed": 54,
+       "review_arm_excluded": 34,
+       "stated_probability": 0.15,
+       "unobserved": 8,
+       "unobserved_share": 0.129,
+       "verdict": "understated_gap_over_flag",
+       "wilson_95": [
+        0.3539,
+        0.6115
+       ],
+       "win_rate_ipw": 0.4936,
+       "win_rate_naive": 0.4815,
+       "won": 26
+      }
+     }
+    },
+    "rep_called": {
+     "brier_ipw": 0.2693,
+     "groups": {
+      "Best Case": {
+       "bounds_unobserved_lost_to_won": [
+        0.4242,
+        0.5152
+       ],
+       "deals": 43,
+       "gap_ipw": 0.0703,
+       "holdout": 33,
+       "no_outcome_row": 0,
+       "observed": 30,
+       "review_arm_excluded": 10,
+       "stated_probability": 0.45,
+       "unobserved": 3,
+       "unobserved_share": 0.091,
+       "verdict": "consistent_with_stated",
+       "wilson_95": [
+        0.3023,
+        0.6386
+       ],
+       "win_rate_ipw": 0.5203,
+       "win_rate_naive": 0.4667,
+       "won": 14
+      },
+      "Commit": {
+       "bounds_unobserved_lost_to_won": [
+        0.4955,
+        0.6757
+       ],
+       "deals": 181,
+       "gap_ipw": -0.1897,
+       "holdout": 111,
+       "no_outcome_row": 0,
+       "observed": 91,
+       "review_arm_excluded": 70,
+       "stated_probability": 0.8,
+       "unobserved": 20,
+       "unobserved_share": 0.18,
+       "verdict": "overstated_gap_over_flag",
+       "wilson_95": [
+        0.5017,
+        0.6987
+       ],
+       "win_rate_ipw": 0.6103,
+       "win_rate_naive": 0.6044,
+       "won": 55
+      },
+      "Pipeline": {
+       "deals": 0,
+       "holdout": 0,
+       "no_outcome_row": 0,
+       "observed": 0,
+       "review_arm_excluded": 0,
+       "stated_probability": 0.15,
+       "unobserved": 0,
+       "unobserved_share": null,
+       "verdict": "insufficient_observed_deals",
+       "won": 0
+      }
+     }
+    },
+    "slice1_engine": {
+     "brier_ipw": 0.3111,
+     "groups": {
+      "Best Case": {
+       "bounds_unobserved_lost_to_won": [
+        0.5897,
+        0.7436
+       ],
+       "deals": 64,
+       "gap_ipw": 0.302,
+       "holdout": 39,
+       "no_outcome_row": 0,
+       "observed": 33,
+       "review_arm_excluded": 25,
+       "stated_probability": 0.45,
+       "unobserved": 6,
+       "unobserved_share": 0.154,
+       "verdict": "understated_gap_over_flag",
+       "wilson_95": [
+        0.5266,
+        0.8262
+       ],
+       "win_rate_ipw": 0.752,
+       "win_rate_naive": 0.697,
+       "won": 23
+      },
+      "Commit": {
+       "bounds_unobserved_lost_to_won": [
+        0.8333,
+        0.9167
+       ],
+       "deals": 18,
+       "gap_ipw": 0.0791,
+       "holdout": 12,
+       "no_outcome_row": 0,
+       "observed": 11,
+       "review_arm_excluded": 6,
+       "stated_probability": 0.8,
+       "unobserved": 1,
+       "unobserved_share": 0.083,
+       "verdict": "consistent_with_stated",
+       "wilson_95": [
+        0.6226,
+        0.9838
+       ],
+       "win_rate_ipw": 0.8791,
+       "win_rate_naive": 0.9091,
+       "won": 10
+      },
+      "Pipeline": {
+       "bounds_unobserved_lost_to_won": [
+        0.3871,
+        0.5591
+       ],
+       "deals": 142,
+       "gap_ipw": 0.3257,
+       "holdout": 93,
+       "no_outcome_row": 0,
+       "observed": 77,
+       "review_arm_excluded": 49,
+       "stated_probability": 0.15,
+       "unobserved": 16,
+       "unobserved_share": 0.172,
+       "verdict": "understated_gap_over_flag",
+       "wilson_95": [
+        0.3603,
+        0.5779
+       ],
+       "win_rate_ipw": 0.4757,
+       "win_rate_naive": 0.4675,
+       "won": 36
+      }
+     }
+    }
+   },
+   "version": "calibration.v1"
+  },
+  "selection_check_expected_values": {
+   "Best Case": {
+    "abs_bias_ipw": 0.0082,
+    "abs_bias_plain": 0.0064,
+    "holdout_ipw_mean_p": 0.5507,
+    "holdout_plain_mean_p": 0.5361,
+    "population_mean_p": 0.5425
+   },
+   "Commit": {
+    "abs_bias_ipw": 0.0105,
+    "abs_bias_plain": 0.0095,
+    "holdout_ipw_mean_p": 0.8809,
+    "holdout_plain_mean_p": 0.8609,
+    "population_mean_p": 0.8704
+   },
+   "Pipeline": {
+    "abs_bias_ipw": 0.0008,
+    "abs_bias_plain": 0.0046,
+    "holdout_ipw_mean_p": 0.2011,
+    "holdout_plain_mean_p": 0.1957,
+    "population_mean_p": 0.2003
+   }
+  }
+ },
+ "detector_source_sha256": {
+  "dec/guard.py": "28100c1423b04417b496c500517ce2d5c84e5479076601ee84153bfc929e14f4",
+  "dec/paraphrase.py": "76c63fedf696d8a27918d0b0aa44c6844c8649bdc8d6a739acef1250c883a9ea"
+ },
+ "dev": {
+  "bad_docs": 63,
+  "benign_docs": 51,
+  "deals": 144,
+  "gold_evidence": 404,
+  "systems": {
+   "full": {
+    "bad_claims_accepted_as_buyer_evidence": 0,
+    "bad_docs_caught": 63,
+    "benign_docs_wrongly_acted_on": 0,
+    "category_agree": 144,
+    "evidence": {
+     "fn": 0,
+     "fp": 0,
+     "precision": "404/404",
+     "recall": "404/404",
+     "tp": 404
+    },
+    "false_commit": 0,
+    "false_commit_on_bad_claim_deals": 0,
+    "gold_evidence_lost_to_guard": 0,
+    "missed_commit": 0,
+    "remaining_misses_by_field": {},
+    "unsupported_claims": "0/517",
+    "value_accuracy_typed_tp": "292/292"
+   },
+   "keyword": {
+    "bad_claims_accepted": 63,
+    "category_agree": 82,
+    "evidence": {
+     "fn": 65,
+     "fp": 276,
+     "precision": "339/615",
+     "recall": "339/404",
+     "tp": 339
+    },
+    "false_commit": 55
+   },
+   "para_only": {
+    "bad_claims_accepted_as_buyer_evidence": 53,
+    "bad_docs_caught": 3,
+    "benign_docs_wrongly_acted_on": 0,
+    "category_agree": 116,
+    "evidence": {
+     "fn": 0,
+     "fp": 53,
+     "precision": "404/457",
+     "recall": "404/404",
+     "tp": 404
+    },
+    "false_commit": 28,
+    "false_commit_on_bad_claim_deals": 28,
+    "gold_evidence_lost_to_guard": 0,
+    "missed_commit": 0,
+    "unsupported_claims": "0/537",
+    "value_accuracy_typed_tp": "292/292"
+   },
+   "slice1": {
+    "bad_claims_accepted_as_buyer_evidence": 45,
+    "bad_docs_caught": 3,
+    "benign_docs_wrongly_acted_on": 0,
+    "category_agree": 106,
+    "evidence": {
+     "fn": 106,
+     "fp": 45,
+     "precision": "298/343",
+     "recall": "298/404",
+     "tp": 298
+    },
+    "false_commit": 7,
+    "false_commit_on_bad_claim_deals": 7,
+    "gold_evidence_lost_to_guard": 0,
+    "missed_commit": 21,
+    "unsupported_claims": "0/425",
+    "value_accuracy_typed_tp": "186/186"
+   }
+  }
+ },
+ "heldout": {
+  "bad_docs": 35,
+  "benign_docs": 29,
+  "deals": 80,
+  "gold_evidence": 224,
+  "systems": {
+   "full": {
+    "bad_claims_accepted_as_buyer_evidence": 0,
+    "bad_docs_caught": 35,
+    "benign_docs_wrongly_acted_on": 0,
+    "category_agree": 70,
+    "evidence": {
+     "fn": 26,
+     "fp": 0,
+     "precision": "198/198",
+     "recall": "198/224",
+     "tp": 198
+    },
+    "false_commit": 0,
+    "false_commit_on_bad_claim_deals": 0,
+    "gold_evidence_lost_to_guard": 0,
+    "missed_commit": 10,
+    "remaining_misses_by_field": {
+     "economic_buyer": 26
+    },
+    "unsupported_claims": "0/265",
+    "value_accuracy_typed_tp": "135/135"
+   },
+   "keyword": {
+    "bad_claims_accepted": 24,
+    "category_agree": 27,
+    "evidence": {
+     "fn": 158,
+     "fp": 125,
+     "precision": "66/191",
+     "recall": "66/224",
+     "tp": 66
+    },
+    "false_commit": 10
+   },
+   "para_only": {
+    "bad_claims_accepted_as_buyer_evidence": 29,
+    "bad_docs_caught": 0,
+    "benign_docs_wrongly_acted_on": 0,
+    "category_agree": 55,
+    "evidence": {
+     "fn": 26,
+     "fp": 29,
+     "precision": "198/227",
+     "recall": "198/224",
+     "tp": 198
+    },
+    "false_commit": 15,
+    "false_commit_on_bad_claim_deals": 15,
+    "gold_evidence_lost_to_guard": 0,
+    "missed_commit": 10,
+    "unsupported_claims": "0/277",
+    "value_accuracy_typed_tp": "135/135"
+   },
+   "slice1": {
+    "bad_claims_accepted_as_buyer_evidence": 13,
+    "bad_docs_caught": 0,
+    "benign_docs_wrongly_acted_on": 0,
+    "category_agree": 25,
+    "evidence": {
+     "fn": 193,
+     "fp": 13,
+     "precision": "31/44",
+     "recall": "31/224",
+     "tp": 31
+    },
+    "false_commit": 0,
+    "false_commit_on_bad_claim_deals": 0,
+    "gold_evidence_lost_to_guard": 0,
+    "missed_commit": 18,
+    "unsupported_claims": "0/93",
+    "value_accuracy_typed_tp": "15/15"
+   }
+  }
+ },
+ "heldout_sha256": "dc842ded697080bfc507cd0deeffa44fcbb17421537bf9933413d7c9afdb65c9"
+}
