@@ -556,5 +556,13 @@
    }
   }
  },
- "heldout_sha256": "dc842ded697080bfc507cd0deeffa44fcbb17421537bf9933413d7c9afdb65c9"
+ "heldout_sha256": "dc842ded697080bfc507cd0deeffa44fcbb17421537bf9933413d7c9afdb65c9",
+ "selection_stress": {
+  "abs_err_ipw": 0.0017,
+  "abs_err_naive": 0.1737,
+  "deals": 4000,
+  "ipw": 0.6504,
+  "naive": 0.4784,
+  "true_rate": 0.6521
+ }
 }

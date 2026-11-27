@@ -26,6 +26,8 @@ def main() -> int:
     print("== selection check on expected values (no outcome noise): holdout arm mean true p, plain vs IPW, vs population")
     for k, v in res["calibration"]["selection_check_expected_values"].items():
         print(f"{k:<10} population {v['population_mean_p']:.3f} plain {v['holdout_plain_mean_p']:.3f} ipw {v['holdout_ipw_mean_p']:.3f} bias plain {v['abs_bias_plain']:.3f} ipw {v['abs_bias_ipw']:.3f}")
+    st = res["selection_stress"]
+    print(f"== selection stress (strong planted selection, {st['deals']} synthetic deals): true {st['true_rate']:.3f} naive {st['naive']:.3f} ipw {st['ipw']:.3f} | err naive {st['abs_err_naive']:.3f} ipw {st['abs_err_ipw']:.3f}")
     for name, s in res["calibration"]["report"]["systems"].items():
         print(f"Brier (IPW, lower better) {name}: {s['brier_ipw']}")
     h, kw = res["heldout"]["systems"]["full"], res["heldout"]["systems"]["keyword"]

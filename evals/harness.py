@@ -155,6 +155,25 @@ def calibration_eval(splits: list[dict], cfg: dict) -> dict:
     return {"report": rep, "estimator_vs_truth": err, "selection_check_expected_values": sel, "outcome_counts": {k: sum(1 for o in outcomes.values() if o["outcome"] == k) for k in ("won", "lost", "open", "unworked")}}
 
 
+def selection_stress(seed: int = 7, n: int = 4000) -> dict:
+    """Stress test of the selection handling with a deliberately strong, known selection effect (not gold_v2 data).
+    Large deals win more (0.90 vs 0.40) and are reviewed far more often (p_reviewed 0.85 vs 0.15), so the holdout arm over-represents small deals."""
+    import random
+    rng = random.Random(seed)
+    rows, truth = {}, 0.0
+    for i in range(n):
+        big = rng.random() < 0.5
+        p_win = 0.90 if big else 0.40
+        pr = 0.85 if big else 0.15
+        truth += p_win
+        arm = "review" if rng.random() < pr else "holdout"
+        rows[f"S-{i}"] = {"arm": arm, "p_reviewed_f": pr, "outcome": "won" if rng.random() < p_win else "lost"}
+    cfg = {"observed_outcomes": ["won", "lost"], "wilson_z": 1.96}
+    g = calibrate.group_stats(list(rows.values()), cfg)
+    t = truth / n
+    return {"deals": n, "true_rate": round(t, 4), "naive": g["win_rate_naive"], "ipw": g["win_rate_ipw"], "abs_err_naive": round(abs(g["win_rate_naive"] - t), 4), "abs_err_ipw": round(abs(g["win_rate_ipw"] - t), 4)}
+
+
 def run_all() -> dict:
     policy, prov = load_policy("config/policy.json"), load_prov()
     cfg = read_json("config/calibration.json")
@@ -166,4 +185,4 @@ def run_all() -> dict:
     src = lambda f: hashlib.sha256((Path(__file__).parent.parent / f).read_bytes()).hexdigest()
     clean = lambda s: {k: v for k, v in s.items() if not k.startswith("_")}
     return {"heldout_sha256": h, "detector_source_sha256": {"dec/guard.py": src("dec/guard.py"), "dec/paraphrase.py": src("dec/paraphrase.py")},
-            "dev": clean(dev), "heldout": clean(held), "calibration": cal}
+            "dev": clean(dev), "heldout": clean(held), "calibration": cal, "selection_stress": selection_stress()}

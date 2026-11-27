@@ -39,7 +39,7 @@ def _write_notes(path: Path, docs: list[dict], like: Path) -> None:
 
 
 def run_pipeline(deals_path, notes_path, out_dir, as_of: date, *, history: dict | None = None, policy_path="config/policy.json", approvers_path="config/approvers.json",
-                 prov_path="config/provenance.json", cal_path="config/calibration.json", now: datetime | None = None) -> dict:
+                 prov_path="config/provenance.json", cal_path="config/calibration.json", now: datetime | None = None, client=None) -> dict:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     now = now or datetime(as_of.year, as_of.month, as_of.day, 9, 0, tzinfo=guard_tz())
@@ -62,7 +62,7 @@ def run_pipeline(deals_path, notes_path, out_dir, as_of: date, *, history: dict 
     _pl.DEDUP_INCLUDES_STRENGTH = _val.PREFER_CANDIDATE_SPEAKER = True
     try:
         with paraphrase.enabled(True):
-            r = _pl.run(deals_path, out / "guarded_notes.csv", out, as_of, policy_path, approvers_path)
+            r = _pl.run(deals_path, out / "guarded_notes.csv", out, as_of, policy_path, approvers_path, client=client)
     finally:
         _pl.DEDUP_INCLUDES_STRENGTH = _val.PREFER_CANDIDATE_SPEAKER = False
     audit = AuditLog(out / "audit.log", clock=lambda: now)

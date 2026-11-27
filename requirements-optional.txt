@@ -1,0 +1,2 @@
+# Only for the optional Claude extraction path. Tests never call it; they use a scripted fake model.
+anthropic>=0.40
