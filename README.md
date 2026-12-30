@@ -1,3 +1,5 @@
+This project now lives in [forecast-evidence-and-commit-control](https://github.com/rubianaseem/forecast-evidence-and-commit-control/tree/main/02-commit-evidence-calibration-guard). This repository is archived and kept for history.
+
 # Commit Evidence Calibration Guard
 
 **Stops forwarded emails, look-alike senders and evidence-shaped instructions from becoming "buyer evidence" for a Commit call, catches more paraphrased buyer statements, and checks evidence-supported Commit against what actually closed, without counting unworked deals as lost.**
